@@ -1,51 +1,41 @@
 # LensIQ 🔍
-### AI-Powered On-Device Product Scanner for Retail & E-Commerce
+### Android Image Classification App
 
-> Point. Scan. Identify. Instantly.
-
-LensIQ is an Android app that identifies retail products in real time using on-device AI — no internet connection required. Built for e-commerce and retail clients who need fast, private, and accurate product recognition at the shelf level.
+LensIQ is an Android app that captures camera frames with CameraX and classifies them using ML Kit image labeling and object detection. It displays a label, confidence score, category and suggested related items.
 
 ---
 
-## 📱 Screenshots
+## Status
 
-> *(Screenshots coming soon)*
-
----
-
-## ✨ What It Does
-
-- **Real-time product identification** via live camera feed
-- **On-device processing** — no data sent to external servers, works offline
-- **Confidence scoring** — shows how certain the model is about each result
-- **Related item suggestions** — surfaces similar products based on detected category
-- **Instant results** — classification happens in milliseconds using TensorFlow Lite
+- Builds successfully with Gradle (`./gradlew assembleDebug`).
+- Verified on an Android 14 emulator: the app launches, analyses camera frames and opens the result screen after a scan.
+- Uses ML Kit's generic image-labeling and object-detection models. It does not include a custom product-recognition model or TensorFlow Lite.
+- Label accuracy depends on ML Kit and the scene; the related suggestions are static data from `suggestions.json`.
 
 ---
 
-## 🛠 Tech Stack
+## What It Does
+
+- Live camera preview using CameraX.
+- Scan button triggers ML Kit image labeling and object detection.
+- Shows label, confidence score, category and related suggestions.
+- Tries a remote suggestions endpoint through Retrofit, then falls back to the bundled `assets/suggestions.json`.
+
+---
+
+## Tech Stack
 
 | Component | Technology |
 |---|---|
 | Language | Kotlin |
 | Camera | CameraX |
-| On-device ML | ML Kit Image Labeling |
-| Model runtime | TensorFlow Lite |
-| UI | Material Design 3 |
-| Architecture | MVVM |
+| ML | ML Kit Image Labeling and Object Detection |
+| UI | Material Design 3 with some Compose dependencies configured |
+| Build | Gradle 8.13, Android Gradle Plugin 8.13.2 |
 
 ---
 
-## 🎯 Built For
-
-Retail and e-commerce teams that need:
-- Shelf scanning and inventory recognition
-- Product identification without cloud dependency
-- Fast in-store lookup tools for staff or customers
-
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ```bash
 git clone https://github.com/SadraAlio/lensIQ.git
@@ -56,12 +46,13 @@ Open in Android Studio, sync Gradle, and run on a physical device or emulator wi
 **Requirements:**
 - Android 8.0+ (API 26+)
 - Android Studio Hedgehog or later
-- Physical device recommended for camera testing
+- Android SDK 34; build-tools 35.0.0 used for verification
+- JDK 17 for the command-line build
 
 ---
 
-## 👨‍💻 About
+## About
 
-Built by [Sadra Saraei](https://www.linkedin.com/in/sadra-saraei) — Android developer specializing in AI-powered features for e-commerce and retail apps.
+Built by [Sadra Saraei](https://www.linkedin.com/in/sadra-saraei) as a learning and portfolio project exploring Android, CameraX and ML Kit.
 
-Open to freelance projects. [Let's talk →](https://www.linkedin.com/in/sadra-saraei)
+Open to feedback and entry-level IT support opportunities. [Let's talk →](https://www.linkedin.com/in/sadra-saraei)
